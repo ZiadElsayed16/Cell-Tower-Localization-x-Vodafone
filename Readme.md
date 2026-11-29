@@ -125,6 +125,30 @@ The dataset used in this project consists of several key features related to mob
 - **Longitude:** Actual geographic coordinate of the connected mobile tower (target variable).
 - **Site_ID:** Unique identifier for the mobile tower site.
 
+## Results
+
+R² on the held-out test set:
+
+| Method | R² Latitude | R² Longitude |
+|---|---|---|
+| Triangulation (group-based) | __ | __ |
+| Triangulation (single-row) | __ | __ |
+| Multilateration | __ | __ |
+| Random Forest | __ (combined) | |
+| Graph Attention Network | __ (combined) | |
+
+Predicted-vs-actual plots for each method are in `Plots/`.
+
+## Data
+
+The models were trained on a sample of real network-test data from the Vodafone x DEBI program, augmented to enlarge the training set. [One sentence on how it was augmented.]
+
+## Limitations
+
+- `Site_ID` is an input feature and the train/test split is random, so towers can appear in both sets. This can inflate R² and means the model cannot localize a tower it has never seen. A site-grouped split without the ID is the next experiment.
+- Triangulation and multilateration are evaluated against the mean true coordinates per cell ID.
+- The GAT builds its k-NN graph separately inside each split, and at inference time inside the batch of new data.
+- Inference runs as batch scripts that write results to Excel; this is not a live service.
 
 ## Installation
 
