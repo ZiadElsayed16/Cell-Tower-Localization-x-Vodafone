@@ -141,7 +141,7 @@ Predicted-vs-actual plots for each method are in `Plots/`.
 
 ## Data
 
-The models were trained on a sample of real network-test data from the Vodafone x DEBI program, augmented to enlarge the training set. [One sentence on how it was augmented.]
+The models were trained on a sample of real network-test data from the Vodafone x DEBI program, augmented to enlarge the training set.
 
 ## Limitations
 
